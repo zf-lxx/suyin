@@ -1,0 +1,8 @@
+/target/
+suyin/target/
+suyin/data/*.json
+suyin/data/*.jsonl
+suyin/data/*.tmp
+node_modules/
+.DS_Store
+*.log

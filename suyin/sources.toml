@@ -1,0 +1,232 @@
+# 溯因的源清单。每种 kind 是一个插件，同一 kind 可以挂很多实例。
+# 引擎只认这个文件：加一节 [[source]] 就多一路并发，不必改调度。
+# 可用 kind：rss、google_news、yahoo_quotes、hn、exec
+# exec 例（默认关掉）：command 打印 JSON 数组到标准输出，环境变量 SUYIN_QUERY 是本次问句。
+
+parallel = 12
+per_host = 4
+timeout_secs = 30
+
+[[source]]
+kind = "yahoo_quotes"
+id = "tape"
+title = "行情"
+weight = 1.0
+symbols = [
+  "CL=F|WTI 原油|oil|price",
+  "BZ=F|布伦特|oil|price",
+  "GC=F|黄金|gold|price",
+  "SI=F|白银|metal|price",
+  "^IXIC|纳斯达克|tech|price",
+  "^GSPC|标普 500|equity|price",
+  "^TNX|美债10Y|rates|yield",
+  "DX-Y.NYB|美元指数|fx|price",
+  "BTC-USD|比特币|crypto|price",
+]
+
+[[source]]
+kind = "google_news"
+id = "gn-oil"
+title = "Google News · 原油"
+query = "(crude OR Brent OR WTI OR OPEC OR Hormuz) when:2d"
+hl = "en-US"
+gl = "US"
+ceid = "US:en"
+lanes = ["oil"]
+limit = 16
+weight = 1.15
+
+[[source]]
+kind = "google_news"
+id = "gn-gold"
+title = "Google News · 黄金"
+query = "(gold price OR bullion OR XAU) when:2d"
+lanes = ["gold"]
+limit = 12
+weight = 1.05
+
+[[source]]
+kind = "google_news"
+id = "gn-tech"
+title = "Google News · 科技"
+query = "(Nasdaq OR Nvidia OR semiconductor OR \"tech stocks\" OR OpenAI) when:2d"
+lanes = ["tech"]
+limit = 14
+weight = 1.05
+
+[[source]]
+kind = "google_news"
+id = "gn-rates"
+title = "Google News · 利率"
+query = "(\"Federal Reserve\" OR \"Treasury yield\" OR \"rate hike\" OR inflation) when:2d"
+lanes = ["rates"]
+limit = 14
+weight = 1.1
+
+[[source]]
+kind = "google_news"
+id = "gn-geo"
+title = "Google News · 航运与产油区"
+query = "(Hormuz OR tanker OR Houthi OR \"Middle East\" oil) when:3d"
+lanes = ["geo", "oil"]
+limit = 12
+weight = 1.15
+
+[[source]]
+kind = "google_news"
+id = "gn-zh"
+title = "Google 新闻 · 中文市场"
+query = "(油价 OR 原油 OR 黄金 OR 美联储 OR 美债 OR 纳斯达克 OR 科技股) when:2d"
+hl = "zh-CN"
+gl = "CN"
+ceid = "CN:zh-Hans"
+limit = 16
+weight = 1.2
+
+[[source]]
+kind = "rss"
+id = "bbc-business"
+title = "BBC Business"
+url = "https://feeds.bbci.co.uk/news/business/rss.xml"
+limit = 14
+weight = 1.15
+
+[[source]]
+kind = "rss"
+id = "bbc-world"
+title = "BBC World"
+url = "https://feeds.bbci.co.uk/news/world/rss.xml"
+lanes = ["geo"]
+limit = 12
+weight = 1.0
+
+[[source]]
+kind = "rss"
+id = "nyt-business"
+title = "NYT Business"
+url = "https://rss.nytimes.com/services/xml/rss/nyt/Business.xml"
+limit = 12
+weight = 1.1
+
+[[source]]
+kind = "rss"
+id = "nyt-world"
+title = "NYT World"
+url = "https://rss.nytimes.com/services/xml/rss/nyt/World.xml"
+lanes = ["geo"]
+limit = 10
+weight = 0.95
+
+[[source]]
+kind = "rss"
+id = "cnbc-energy"
+title = "CNBC Energy"
+url = "https://www.cnbc.com/id/19836768/device/rss/rss.html"
+lanes = ["oil"]
+limit = 12
+weight = 1.1
+
+[[source]]
+kind = "rss"
+id = "cnbc-finance"
+title = "CNBC Finance"
+url = "https://www.cnbc.com/id/10000664/device/rss/rss.html"
+lanes = ["rates"]
+limit = 12
+weight = 1.05
+
+[[source]]
+kind = "rss"
+id = "cnbc-economy"
+title = "CNBC Economy"
+url = "https://www.cnbc.com/id/20910258/device/rss/rss.html"
+lanes = ["rates"]
+limit = 12
+weight = 1.05
+
+[[source]]
+kind = "rss"
+id = "cnbc-tech"
+title = "CNBC Tech"
+url = "https://www.cnbc.com/id/19854910/device/rss/rss.html"
+lanes = ["tech"]
+limit = 12
+weight = 1.05
+
+[[source]]
+kind = "rss"
+id = "wsj-markets"
+title = "WSJ Markets"
+url = "https://feeds.content.dowjones.io/public/rss/RSSMarketsMain"
+limit = 12
+weight = 1.2
+
+[[source]]
+kind = "rss"
+id = "wsj-world"
+title = "WSJ World"
+url = "https://feeds.a.dj.com/rss/RSSWorldNews.xml"
+lanes = ["geo"]
+limit = 10
+weight = 1.05
+
+[[source]]
+kind = "rss"
+id = "marketwatch"
+title = "MarketWatch Bulletins"
+url = "https://feeds.content.dowjones.io/public/rss/mw_bulletins"
+limit = 12
+weight = 1.0
+
+[[source]]
+kind = "rss"
+id = "aljazeera"
+title = "Al Jazeera"
+url = "https://www.aljazeera.com/xml/rss/all.xml"
+lanes = ["geo"]
+limit = 10
+weight = 0.9
+
+[[source]]
+kind = "rss"
+id = "fed"
+title = "美联储新闻稿"
+url = "https://www.federalreserve.gov/feeds/press_all.xml"
+lanes = ["rates"]
+limit = 8
+weight = 1.35
+
+[[source]]
+kind = "rss"
+id = "yahoo-top"
+title = "Yahoo 头条"
+url = "https://news.yahoo.com/rss/topstories"
+limit = 8
+weight = 0.55
+
+[[source]]
+kind = "hn"
+id = "hn-oil"
+title = "HN · 原油"
+query = "oil prices"
+lanes = ["oil"]
+limit = 6
+weight = 0.45
+
+[[source]]
+kind = "hn"
+id = "hn-tech"
+title = "HN · 芯片"
+query = "nvidia"
+lanes = ["tech"]
+limit = 6
+weight = 0.45
+
+# 外挂命令插件。stdout 必须是 JSON 数组。取消注释即可接入，引擎不会为它单独开特例。
+# [[source]]
+# kind = "exec"
+# id = "example-exec"
+# title = "外部脚本"
+# command = "python3"
+# args = ["suyin/plugins/example.py"]
+# enabled = false
